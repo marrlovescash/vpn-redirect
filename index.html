@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Перенаправление в v2RayTun</title>
+    <script>
+        // Получаем параметр 'url' из адресной строки
+        const urlParams = new URLSearchParams(window.location.search);
+        const deepLink = urlParams.get('url');
+
+        if (deepLink) {
+            // Если ссылка есть, перенаправляем на неё
+            window.location.href = decodeURIComponent(deepLink);
+        } else {
+            document.body.innerHTML = '<p>Ошибка: не указана ссылка для импорта.</p>';
+        }
+    </script>
+</head>
+<body>
+    <p>Перенаправление в приложение v2RayTun...</p>
+</body>
+</html>
